@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voidbloom Eclipse Arena — 72 Cards · 14 Keywords · 8 Wardens</title>
+<link rel="stylesheet" href="css/arena.css">
+</head>
+<body>
+<div id="app">
+  <div id="sky" aria-hidden="true">
+    <div class="sky-half sky-day"></div>
+    <div class="sky-half sky-night"></div>
+    <div id="sky-stars"></div>
+    <div id="sky-eclipse"></div>
+  </div>
+
+  <!-- ===== TITLE ===== -->
+  <section id="screen-title" class="screen">
+    <div class="title-inner">
+      <div class="title-kicker">THE BOARD FLIPS DAY / NIGHT EVERY 3 TURNS</div>
+      <h1 class="game-title"><span class="t-void">VOIDBLOOM</span>
+        <span class="t-eclipse">ECLIPSE</span> <span class="t-arena">ARENA</span></h1>
+      <div class="title-stats">
+        <div class="stat-chip"><b>72</b><span>unique cards</span></div>
+        <div class="stat-chip"><b>14</b><span>keywords</span></div>
+        <div class="stat-chip"><b>8</b><span>wardens</span></div>
+        <div class="stat-chip"><b>6</b><span>factions</span></div>
+        <div class="stat-chip"><b>12</b><span>relics</span></div>
+        <div class="stat-chip"><b>3</b><span>modes</span></div>
+      </div>
+      <p class="title-blurb">Draft a deck, climb the 8-warden ladder, or brave a
+        roguelike run — while the eclipse keeps flipping the arena between
+        ☀ DAY and ☾ NIGHT, surging every aligned card.</p>
+      <nav class="title-menu">
+        <button id="btn-ladder" class="menu-btn gold">⚔ WARDEN LADDER <small>8 bosses, rising passives</small></button>
+        <button id="btn-draft" class="menu-btn violet">◐ ECLIPSE DRAFT <small>pick 15 cards, then fight</small></button>
+        <button id="btn-run" class="menu-btn bloom">❀ ROGUELIKE RUN <small>12-node map · relics · shop · boss</small></button>
+        <button id="btn-collection" class="menu-btn ghost">◇ CARD VAULT <small>all 72 cards &amp; 14 keywords</small></button>
+      </nav>
+      <div class="title-foot">
+        <span>🖱 Click cards to play &amp; attack</span>
+        <span>⌨ 1–9 select · Space end turn · Esc cancel</span>
+        <button id="btn-sound" class="mini-btn">🔊 Sound on</button>
+        <button id="btn-help" class="mini-btn">? How to play</button>
+      </div>
+    </div>
+    <div id="title-fan" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== LADDER ===== -->
+  <section id="screen-ladder" class="screen hidden">
+    <header class="screen-head">
+      <button class="back-btn" data-back>← Title</button>
+      <h2>⚔ The 8-Warden Ladder</h2>
+      <div class="head-note">Beat a warden to unlock the next. Each bends a rule.</div>
+    </header>
+    <div id="ladder-grid"></div>
+  </section>
+
+  <!-- ===== DRAFT ===== -->
+  <section id="screen-draft" class="screen hidden">
+    <header class="screen-head">
+      <button class="back-btn" data-back>← Title</button>
+      <h2>◐ Eclipse Draft</h2>
+      <div class="head-note" id="draft-progress">Pick 1 of 3 — 0 / 15 drafted</div>
+    </header>
+    <div id="draft-choices"></div>
+    <div id="draft-deckbar"></div>
+  </section>
+
+  <!-- ===== RUN MAP ===== -->
+  <section id="screen-run" class="screen hidden">
+    <header class="screen-head">
+      <button class="back-btn" data-back>← Title</button>
+      <h2>❀ Roguelike Run</h2>
+      <div class="head-note" id="run-status"></div>
+    </header>
+    <div id="run-map"></div>
+    <div id="run-panel"></div>
+  </section>
+
+  <!-- ===== COLLECTION ===== -->
+  <section id="screen-collection" class="screen hidden">
+    <header class="screen-head">
+      <button class="back-btn" data-back>← Title</button>
+      <h2>◇ Card Vault — 72 cards · 14 keywords</h2>
+      <div class="head-note" id="vault-filters"></div>
+    </header>
+    <div id="keyword-strip"></div>
+    <div id="vault-grid"></div>
+  </section>
+
+  <!-- ===== BATTLE ===== -->
+  <section id="screen-battle" class="screen hidden">
+    <aside id="battle-side">
+      <div id="eclipse-dial"></div>
+      <div id="phase-banner"></div>
+      <div id="intent-box"></div>
+      <div id="relic-box"></div>
+      <div id="battle-log"></div>
+      <button id="btn-flee" class="mini-btn">🏳 Flee battle</button>
+    </aside>
+    <main id="battle-main">
+      <div id="enemy-hero" class="hero-bar enemy"></div>
+      <div id="enemy-hand" class="hand-row enemy-hand"></div>
+      <div id="enemy-board" class="board-row enemy-board"></div>
+      <div id="arena-mid">
+        <div id="arena-mid-line"></div>
+        <div id="arena-mid-label"></div>
+      </div>
+      <div id="player-board" class="board-row player-board"></div>
+      <div id="player-hero" class="hero-bar player"></div>
+      <div id="player-hand" class="hand-row player-hand"></div>
+    </main>
+    <div id="fx-layer" aria-hidden="true"></div>
+    <div id="eclipse-flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== END / HELP OVERLAYS ===== -->
+  <div id="overlay-end" class="overlay hidden"></div>
+  <div id="overlay-help" class="overlay hidden">
+    <div class="help-card">
+      <h2>How to play Voidbloom Eclipse Arena</h2>
+      <ul>
+        <li><b>Goal:</b> reduce the warden's life to 0 before yours falls.</li>
+        <li><b>Mana:</b> +1 crystal each turn (max 10), refills every turn.</li>
+        <li><b>Play:</b> click a glowing hand card. Spells with a target then
+          ask you to click a creature.</li>
+        <li><b>Attack:</b> click your ready creature (green ring), then click
+          an enemy creature or the enemy hero. AEGIS ⛨ must be attacked first.</li>
+        <li><b>🌒 Eclipse:</b> every 3 turns the arena flips DAY ⇄ NIGHT.
+          Creatures aligned with the phase gain +1 Attack — time your plays!</li>
+        <li><b>Hero power:</b> 2 mana, once per turn, beside your hero.</li>
+        <li><b>14 keywords:</b> AEGIS, SWIFT, DRAIN, VENOM, PIERCE, THORNS,
+          ECHO, FROST, BLAZE, VOID, BLOOM, STORM, GRAVITY, MIRROR — hover any
+          card to read them.</li>
+        <li><b>Modes:</b> Ladder (8 wardens), Draft (pick 15), Roguelike Run
+          (map, relics, shop, elites, boss).</li>
+        <li><b>Keys:</b> 1–9 select hand card, Space end turn, Esc cancel.</li>
+      </ul>
+      <button id="btn-help-close" class="menu-btn gold">Back to the arena</button>
+    </div>
+  </div>
+  <div id="tooltip" class="hidden"></div>
+</div>
+<script src="js/cards-data.js"></script>
+<script src="js/art-svg.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
